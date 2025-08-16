@@ -24,9 +24,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-)$w3t@kd4+4etg!n5j64okb78-u65n7=^m_lgkoj3-o@#5x9q4'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['tembo.pythonanywhere.com']
 
 
 # Application definition

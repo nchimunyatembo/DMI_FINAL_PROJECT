@@ -2,11 +2,14 @@ import requests
 from django.shortcuts import render 
 import json
 import urllib.request
+from django.conf import settings
 
 
 # Replace with your actual OpenWeatherMap API key
 API_KEY = '5c58156ef7672fa2a58106134e5b9256'
 BASE_URL = 'http://api.openweathermap.org/data/2.5/weather?'
+
+API_KEY = settings.OPENWEATHER_API_KEY
 
 def home(request):
     weather_data = None
