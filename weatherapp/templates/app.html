@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .weather { margin-top: 20px; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Weather App</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="city">Enter city name:</label>
+        <input type="text" id="city" name="city" required>
+        <button type="submit">Get Weather</button>
+    </form>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if weather %}
+        <div class="weather">
+            <h2>Weather in {{ weather.city }}</h2>
+            <p>
+                <img src="http://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="Weather icon">
+                {{ weather.description }}
+            </p>
+            <ul>
+                <li>Temperature: {{ weather.temperature }} &deg;C</li>
+                <li>Humidity: {{ weather.humidity }}%</li>
+                <li>Wind Speed: {{ weather.wind_speed }} m/s</li>
+            </ul>
+        </div>
+    {% endif %}
+</body>
+</html>

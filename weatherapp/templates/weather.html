@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - DMI St-EUGENE UNIVERSITY</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: whitesmoke;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2em;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        header {
+            margin-bottom: 2em;
+            color: #007BFF;
+        }
+        h1, h2 {
+            color: #007BFF;
+        }
+        .produced-by {
+            font-size: 0.8em;
+            color: #007BFF;
+            margin-top: 5px;
+        }
+        form {
+            margin-bottom: 2em;
+        }
+        input[type="text"] {
+            padding: 0.5em;
+            font-size: 1em;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 70%;
+            margin-right: 0.5em;
+        }
+        button {
+            padding: 0.5em 1em;
+            font-size: 1em;
+            border: none;
+            background-color: #007BFF;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .weather-info {
+            margin-top: 1.5em;
+        }
+        .weather-info h2 {
+            font-size: 2.5em;
+            margin: 0.2em 0;
+        }
+        .weather-info h3 {
+            font-size: 1.5em;
+            color: #555;
+            margin: 0.2em 0;
+        }
+        .weather-info p {
+            font-size: 1.1em;
+            color: #666;
+            margin: 0.5em 0;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>DMI St-EUGENE UNIVERSITY</h1>
+        <p>Enter a city name to get the weather information.</p>
+    </header>
+
+    <form method="post">
+        {%csrf_token %}
+        <input type="text" name="city" placeholder="Enter city in Zambia e.g Petauke" required>
+        <button type="submit">Search</button>
+    </form>
+    <p class="produced-by">Produced by Nchimunya Tembo</p>
+
+    {% if not weather and not error %}
+        
+    {% endif %}
+    
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if weather %}
+    <div class="weather-info">
+        <h2>{{ weather.city }}</h2>
+        <h3>{{ weather.temperature }}°C</h3>
+        <p>{{ weather.description }}</p>
+        <p>Humidity: {{ weather.humidity }}%</p>
+        <p>Wind Speed: {{ weather.wind_speed }} m/s</p>
+        <img src="http://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="Weather Icon">
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
